@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe - Minimax Algorithm Visualization</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tic-Tac-Toe with Minimax Algorithm</h1>
+            <p class="subtitle">Watch the AI think in real-time!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Game Section -->
+            <div class="game-section">
+                <div class="game-info">
+                    <div class="status-bar">
+                        <div class="status-item">
+                            <span class="label">Status:</span>
+                            <span id="game-status" class="value">Your turn (X)</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">AI Score:</span>
+                            <span id="ai-score" class="value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-board" id="game-board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+
+                <div class="controls">
+                    <button id="new-game-btn" class="btn btn-primary">New Game</button>
+                    <button id="show-tree-btn" class="btn btn-secondary">Show Full Tree</button>
+                </div>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="visualization-section">
+                <h2>Minimax Algorithm Visualization</h2>
+                
+                <div class="viz-controls">
+                    <button id="step-backward" class="btn-icon" title="Previous Step">◀</button>
+                    <button id="play-pause" class="btn-icon" title="Play/Pause">▶</button>
+                    <button id="step-forward" class="btn-icon" title="Next Step">▶▶</button>
+                    <div class="speed-control">
+                        <label>Speed:</label>
+                        <input type="range" id="animation-speed" min="100" max="2000" value="800" step="100">
+                        <span id="speed-value">0.8s</span>
+                    </div>
+                </div>
+
+                <div class="algorithm-info">
+                    <div class="info-card">
+                        <h3>Current Evaluation</h3>
+                        <div id="current-node-info">
+                            <p><strong>Depth:</strong> <span id="node-depth">-</span></p>
+                            <p><strong>Player:</strong> <span id="node-player">-</span></p>
+                            <p><strong>Score:</strong> <span id="node-score">-</span></p>
+                            <p><strong>Alpha:</strong> <span id="node-alpha">-</span></p>
+                            <p><strong>Beta:</strong> <span id="node-beta">-</span></p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Move Evaluations</h3>
+                        <div id="move-scores" class="move-scores-grid"></div>
+                    </div>
+                </div>
+
+                <div class="tree-container">
+                    <canvas id="tree-canvas"></canvas>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color maximizing"></div>
+                        <span>Maximizing (AI)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color minimizing"></div>
+                        <span>Minimizing (Player)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color pruned"></div>
+                        <span>Pruned Branch</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color best-path"></div>
+                        <span>Best Path</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
